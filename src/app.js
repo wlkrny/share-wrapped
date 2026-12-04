@@ -1,6 +1,6 @@
 (() => {
   const byId=id=>document.getElementById(id);
-  const app=byId('app'), nav=byId('deck-nav');
+  const app=byId('app'), nav=byId('deck-nav'), homeNav=byId('home-nav');
   const params=new URLSearchParams(location.search);
   const saved=JSON.parse(byId('report-data').textContent);
   const demo=JSON.parse(byId('demo-data').textContent);
@@ -37,7 +37,7 @@
     const t=text();
     setPage('hero landing',`<div><div class="eyebrow">INSTAGRAM · DM WRAPPED</div><h1>${t.title}</h1>
       <div class="actions"><label class="button primary" for="archive">${t.start}</label><input id="archive" type="file" accept=".zip,application/zip" class="file-input" aria-label="${t.start}" ${busy?'disabled':''}>${button('demo',t.demo)}<a href="${location.protocol==='file:'?'https://wlkrny.github.io/share-wrapped/demo.zip':'./demo.zip'}" download>${t.sample}</a></div>
-      <p class="caption privacy">${t.privacy}</p><p class="caption">${t.format}</p>${renderExportGuide(lang)}<p id="load-progress" class="caption ${busy?'':'error'}" role="status">${escape(status)}</p></div>${planet('<strong class="spark" aria-hidden="true">✳</strong>')}`);
+      <p class="caption privacy">${t.privacy}</p><p class="caption">${t.format}</p>${renderExportGuide(lang)}<p id="load-progress" class="caption ${busy?'':'error'}" role="status">${escape(status)}</p></div>${planet('<span class="spark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>')}`);
     byId('archive').addEventListener('change',event=>{const file=event.target.files[0]; if(file) load(file);});
     fire('demo',()=>open(demo));
   }
@@ -99,6 +99,7 @@
   function go(index){ if(index<0||index>8||index===page) return; reverse=index<page;page=index;render();focusHeading(); }
   function render() {
     setLanguage();
+    homeNav.hidden=Boolean(threads||model);
     nav.hidden=!model;
     if(!model){ if(threads) setup(); else home(); return; }
     const t=text();
@@ -121,11 +122,14 @@
   }
   function mix(){
     const t=text(), counts=Object.fromEntries(model.types);
-    setPage('',`${header(t.mix,t.mixNote)}<div class="cards">${typeOrder.map((type,i)=>{const n=counts[type]||0; return `<div class="metric" style="--i:${i}"><label>${formatType(type)}</label><div><strong>${number(n)}</strong><br><small>${Math.round(n/model.total*100)}%</small></div></div>`;}).join('')}</div>`);
+    setPage('',`${header(t.mix)}<div class="cards">${typeOrder.map((type,i)=>{const n=counts[type]||0; return `<div class="metric" style="--i:${i}"><label>${formatType(type)}</label><div><strong>${number(n)}</strong><br><small>${Math.round(n/model.total*100)}%</small></div></div>`;}).join('')}</div>`);
   }
   function rhythm(){
     const t=text(), vals=Array.from({length:12},(_,i)=>model.months[i+1]||0), max=Math.max(...vals,1);
-    setPage('',`${header(t.rhythm,t.rhythmNote)}<div class="months">${vals.map((n,i)=>`<div class="month${n===max?' peak':''}"><span>${number(n)}</span><b style="--i:${i};height:${Math.max(1,n/max*81)}%"></b><span>${i+1}${lang==='zh'?'月':''}</span></div>`).join('')}</div><p class="caption">${escape(model.zone)}</p>`);
+    const compact=new Intl.NumberFormat(t.html,{notation:'compact',maximumFractionDigits:1});
+    const monthLabel=i=>`${i+1}${lang==='zh'?'月':''}`;
+    const bars=vals.map((n,i)=>`<div class="month${n===max?' peak':''}" role="img" aria-label="${monthLabel(i)} · ${number(n)}" title="${monthLabel(i)} · ${number(n)}"><span class="month-count" aria-hidden="true">${number(n)}</span><span class="month-compact" aria-hidden="true">${compact.format(n)}</span><b aria-hidden="true" style="--i:${i};height:${Math.max(1,n/max*81)}%"></b><span class="month-label" aria-hidden="true">${monthLabel(i)}</span></div>`).join('');
+    setPage('',`${header(t.rhythm)}<div class="months">${bars}</div>`);
   }
   function night(){
     const t=text();
@@ -134,14 +138,14 @@
   }
   function topics(){
     const t=text(), rows=model.topics[filter]||[], max=Math.max(...rows.map(row=>row[1]),1);
-    setPage('',`${header(t.chapters[4],t.topicNote)}<div class="actions filters">${['all',...typeOrder].map(type=>`<button type="button" data-filter="${type}" aria-pressed="${type===filter}" class="${type===filter?'primary':''}">${type==='all'?t.all:formatType(type)}</button>`).join('')}</div><div class="topics">${rows.map(([topic,n])=>`<div class="topic-row"><span>${t.topics[topic]||escape(topic)}</span><div class="track ${['unknown','mixed'].includes(topic)?'gray':''}"><b style="width:${n/max*100}%"></b></div><span>${number(n)}</span></div>`).join('')||`<span class="empty">${t.empty}</span>`}</div>`);
+    setPage('',`${header(t.chapters[4])}<div class="actions filters">${['all',...typeOrder].map(type=>`<button type="button" data-filter="${type}" aria-pressed="${type===filter}" class="${type===filter?'primary':''}">${type==='all'?t.all:formatType(type)}</button>`).join('')}</div><div class="topics">${rows.map(([topic,n])=>`<div class="topic-row"><span>${t.topics[topic]||escape(topic)}</span><div class="track ${['unknown','mixed'].includes(topic)?'gray':''}"><b style="width:${n/max*100}%"></b></div><span>${number(n)}</span></div>`).join('')||`<span class="empty">${t.empty}</span>`}</div>`);
     app.querySelectorAll('[data-filter]').forEach(el=>el.addEventListener('click',()=>{filter=el.dataset.filter;topics();app.querySelector(`[data-filter="${filter}"]`).focus();}));
   }
   function rank(rows,title='') {
     return `<div class="ranking">${title?`<h3>${title}</h3>`:''}${rows.length?`<ol>${rows.map(([name,n])=>`<li><span>${escape(name)}</span><strong>${number(n)}</strong></li>`).join('')}</ol>`:`<p class="empty">${text().empty}</p>`}</div>`;
   }
-  function creators(){const t=text();setPage('',`${header(t.creator,t.creatorNote)}<div class="rank-grid">${rank(model.creators.slice(0,5))}${model.creators.length>5?rank(model.creators.slice(5)):''}</div>`);}
-  function people(){const t=text();const rows=kind=>model.chats.filter(chat=>chat.kind===kind).slice(0,5).map(chat=>[chat.label,chat.count]);setPage('',`${header(t.people,t.peopleNote)}<div class="rank-grid">${rank(rows('person'),t.person)}${rank(rows('group'),t.group)}</div>`);}
+  function creators(){const t=text();setPage('',`${header(t.creator)}<div class="rank-grid">${rank(model.creators.slice(0,5))}${model.creators.length>5?rank(model.creators.slice(5)):''}</div>`);}
+  function people(){const t=text();const rows=kind=>model.chats.filter(chat=>chat.kind===kind).slice(0,5).map(chat=>[chat.label,chat.count]);setPage('',`${header(t.people)}<div class="rank-grid">${rank(rows('person'),t.person)}${rank(rows('group'),t.group)}</div>`);}
   function memory(){
     const t=text(), row=quiz[question];
     const link=row&&identifyLink(row.url);
@@ -172,7 +176,7 @@
       share.disabled=save.disabled=true;
       const [type,n]=model.types[0], recipient=model.chats[0];
       const top=model.topics.all.find(([id])=>!['mixed','unknown'].includes(id));
-      const rows=[[t.total,number(model.total),'Reels · Threads · Instagram'],[t.type,formatType(type),`${countLabel(n)} · ${Math.round(n/model.total*100)}%`],[t.to,recipient?(hiddenName?t.hidden:recipient.label):'—',recipient?countLabel(recipient.count):'',Boolean(recipient&&hiddenName)],[t.topic,top?t.topics[top[0]]:'—',top?`${number(top[1])} ${t.countTopic}`:'']];
+      const rows=[[t.total,number(model.total),'Reels · Threads · Instagram'],[t.type,formatType(type),`${countLabel(n)} · ${Math.round(n/model.total*100)}%`],[t.to,recipient?(hiddenName?t.hidden:recipient.label):'—',recipient?countLabel(recipient.count):'',Boolean(recipient&&hiddenName)],[t.topic,top?t.topics[top[0]]:'—',top?countLabel(top[1]):'']];
       canvas.setAttribute('aria-label',`${t.card}. ${rows.map(([k,v])=>`${k}: ${v}`).join('. ')}`);
       drawCard(canvas.getContext('2d'),rows,t);
       canvas.toBlob(result=>{if(build!==generation)return;blob=result;share.disabled=save.disabled=!result;},'image/png');
