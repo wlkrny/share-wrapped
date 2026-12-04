@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-+IbyFd+/4WkQYIeR7QUJ3XyAQmYJCsjWBNeT1wGDsOc='; connect-src 'none'; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="description" content="Make your own Instagram sharing wrapped from an export ZIP. All analysis happens in your browser."><title>Share Wrapped · 分享年報</title><style>:root{color-scheme:dark;--ink:#f5f2eb;--bg:#101211;--muted:#c4c4b8;--lime:#ddff47;--pink:#f0ace5;--blue:#bcbcfb;--hair:#ffffff2e;font-family:system-ui,-apple-system,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}a{color:inherit;text-underline-offset:.26em}button,input,select{font:inherit}button,.button,select{border:1px solid #717468;background:#232522;color:var(--ink);padding:.65rem .95rem;border-radius:99px;cursor:pointer;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:42px}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}.primary{background:var(--lime);color:#14190a;border-color:var(--lime);font-weight:800}.top,.controls{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.7rem max(4vw,16px);border-bottom:1px solid var(--hair);background:#171917;z-index:2}.top>div{display:flex;align-items:center;gap:clamp(.5rem,3vw,2rem)}.top button{font-size:.85rem;min-height:35px;padding:.4rem .65rem}.top a{font-size:.85rem}.brand{text-decoration:none;font-weight:850;letter-spacing:.08em;white-space:nowrap}.brand i{width:9px;height:9px;background:var(--lime);border-radius:50%;display:inline-block;margin-right:.25rem}.controls{border-top:1px solid var(--hair);border-bottom:0}.controls>div{flex:1;max-width:320px;text-align:center;font-size:.81rem}.controls .progress{height:3px;background:#4e5143;margin-top:6px;border-radius:3px;overflow:hidden}.progress>i{height:100%;display:block;background:linear-gradient(90deg,var(--lime),var(--pink));transition:width .45s ease}[hidden]{display:none!important}#app{min-height:0;overflow:auto;overscroll-behavior:contain}.page{min-height:100%;width:min(100%,1250px);margin:auto;padding:clamp(19px,4vh,55px) max(4vw,16px);align-content:center;animation:flip-in .66s cubic-bezier(.16,1,.3,1) both;--slide:7%;--tilt:8deg}.page.reverse{--slide:-7%;--tilt:-8deg}@keyframes flip-in{from{opacity:0;transform:perspective(1250px) translateX(var(--slide)) rotateY(var(--tilt)) scale(.95);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}.page h1,.page h2{margin:.12em 0 .25em;line-height:1.03;letter-spacing:-.055em;font-size:clamp(2.25rem,6.2vw,5.8rem)}.page p{line-height:1.5}.page h1 span,.page h2 span{color:var(--lime)}.eyebrow{color:var(--lime);font-size:.85rem;letter-spacing:.16em;font-weight:800;line-height:1.45}.sub,.caption{color:var(--muted)}.sub{margin:.4rem 0 1.2rem;max-width:45rem}.caption{font-size:.82rem;margin:.85rem 0 0}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.64rem}.actions a:not(.button){font-size:.86rem}.hero{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:clamp(12px,4vw,70px)}.hero h1{font-size:clamp(3.25rem,8vw,8rem)}.hero .sub{font-size:clamp(1rem,2.3vw,1.3rem)}.hero .privacy{padding-left:11px;border-left:2px solid var(--lime);max-width:37rem;margin-top:22px}.planet{position:relative;display:grid;place-items:center;width:min(100%,42vh,390px);aspect-ratio:1;justify-self:center;isolation:isolate;animation:float-in .9s cubic-bezier(.16,1,.3,1) both}.planet::before,.planet::after{content:'';position:absolute;inset:8%;border:1px solid #cdd7a693;border-radius:50%;transform:rotate(-29deg) scaleY(.50);z-index:-1}.planet::after{transform:rotate(36deg) scaleY(.60);border-color:#f0ace595}.planet-ball{background:radial-gradient(circle at 32% 26%,#f5ffc4,#d6ff3d 35%,#7c9723 80%);width:65%;aspect-ratio:1;border-radius:50%;display:grid;align-content:center;justify-items:center;color:#161908;box-shadow:0 0 55px #dafe4142;animation:bob 3.5s ease-in-out 3}.planet-ball strong{font-size:clamp(1.65rem,5vw,4.2rem);letter-spacing:-.08em}.planet-ball small{font-weight:780;text-align:center;padding:0 5px}.planet-ball .spark{font-size:clamp(4rem,12vw,9rem);line-height:1}@keyframes float-in{from{opacity:0;transform:rotate(-28deg) scale(.44)}to{opacity:1;transform:none}}@keyframes bob{50%{transform:translateY(-9px)}}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{color:#141712;background:var(--lime);min-height:clamp(135px,36vh,290px);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(12px,3vw,27px);border-radius:8px;animation:pop .75s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(80ms * var(--i,0))}.metric:nth-child(2){background:var(--pink)}.metric:nth-child(3){background:var(--blue)}.metric strong{font-size:clamp(2.9rem,6vw,6.5rem);line-height:1;letter-spacing:-.07em}.metric label{font-weight:750}.metric small{font-size:1rem}@keyframes pop{from{opacity:0;transform:translateY(42px) rotate(-5deg) scale(.9)}to{opacity:1;transform:none}}.months{height:clamp(155px,38vh,310px);display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(3px,1.2vw,13px);background:#1a1c19;padding:14px 12px;border:1px solid var(--hair)}.month{min-width:0;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:4px;font-size:.8rem}.month>b{width:100%;max-width:58px;background:linear-gradient(#dbff50,#81951b);transform-origin:bottom;animation:grow .85s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(32ms * var(--i))}.month.peak>b{background:linear-gradient(var(--pink),#936881)}@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}.memory,.night-stat,.setup,.ranking{padding:clamp(12px,3vw,25px);background:#20211d;border:1px solid var(--hair);border-radius:9px}.night-grid,.rank-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.night-stat{background:#24233b;animation:pop .8s both;animation-delay:calc(85ms * var(--i,0))}.night-stat strong{display:block;color:#d4d2ff;font-size:clamp(2.1rem,5vw,4.2rem);letter-spacing:-.06em}.night-stat small{color:#e8e7f1}.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 20px}.topic-row{display:grid;grid-template-columns:minmax(100px,auto) minmax(20px,1fr) 38px;gap:7px;align-items:center;font-size:.87rem;min-height:29px}.track{background:#393b31;height:7px}.track b{background:var(--lime);height:100%;display:block;transform-origin:left;animation:bar .8s ease both}.track.gray b{background:#a4a599}@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}.filters{margin-bottom:11px}.filters button{font-size:.85rem;min-height:35px;padding:.35rem .65rem}.rank-grid h3{margin:0 0 5px;color:var(--lime);font-size:1rem}.ranking{animation:pop .7s cubic-bezier(.16,1,.3,1) both}.ranking ol{list-style:none;margin:0;padding:0}.ranking li{display:flex;justify-content:space-between;gap:7px;padding:7px 0;border-bottom:1px solid var(--hair);overflow-wrap:anywhere}.ranking li:last-child{border:0}.ranking strong{white-space:nowrap}.memory{max-width:650px;margin:0 auto;background:#24233b;animation:pop .6s both}.memory h3{margin:8px 0;color:var(--blue)}.memory details{margin-top:12px;border-top:1px solid var(--hair);padding-top:10px}.memory summary{cursor:pointer}.memory details p{color:var(--pink);margin:9px 0 0;animation:pop .3s both}.quiz-nav{justify-content:center;margin-top:12px}.quiz-nav button{font-size:.85rem}.card-page{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:20px}.card-page canvas{width:min(95%,calc((100dvh - 156px) * .5625),380px);height:auto;max-width:100%;justify-self:center;box-shadow:0 15px 55px #0009;border-radius:11px;animation:float-in .95s both}.card-page .actions{gap:.5rem}.card-page label{display:block;margin-top:12px;font-size:.88rem}.card-page #feedback:empty{display:none}.setup{max-width:680px}.setup label{display:block;margin:0 0 12px}.setup input,.setup select{max-width:100%;min-height:40px;padding:.45rem .55rem;border:1px solid #858579;background:#151713;color:#fff;border-radius:6px}.setup select{margin-left:5px}.error{color:#ffacc2}.empty{color:var(--muted)}
+@media(max-width:670px){.top,.controls{padding:.5rem .7rem}.top a,.top button{font-size:.74rem}.brand{letter-spacing:.04em}.hero,.card-page{grid-template-columns:1fr}.hero{gap:.6rem}.hero h1{font-size:clamp(3rem,13vw,5rem)}.hero .sub{font-size:.99rem;margin-bottom:.75rem}.hero .privacy{margin-top:13px}.planet{width:min(50vw,25vh)}.cards{grid-template-columns:1fr;gap:8px}.metric{min-height:80px;flex-direction:row;align-items:center}.metric strong{font-size:2.45rem}.month{font-size:.67rem}.topics{grid-template-columns:1fr;gap:2px}.topic-row{min-height:20px;font-size:.78rem}.ranking li{font-size:.81rem}.card-page{gap:10px;text-align:center}.card-page .actions{justify-content:center}.card-page canvas{width:min(210px,max(132px,calc((100dvh - 390px) * .5625)))}.actions button,.actions a.button{padding:.53rem .7rem;font-size:.85rem}.page .sub{margin-bottom:.9rem}.caption{font-size:.76rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.file-input{position:absolute;width:1px;height:1px;margin:-1px;clip-path:inset(50%);overflow:hidden}.actions:focus-within label[for="archive"]{outline-offset:4px}.actions:has(.file-input:focus-visible) label[for="archive"]{outline:2px solid var(--lime)}.actions:has(.file-input:disabled) label[for="archive"]{opacity:.5;cursor:wait}
+</style></head>
+<body><header class="top"><a class="brand" href="./"><i aria-hidden="true"></i> SHARE WRAPPED</a><div><a id="prompt-link" href="./prompt/">AI Prompt</a><button id="switch-language" type="button" aria-label="Switch language">English</button></div></header>
+<main id="app"></main><footer class="controls" id="deck-nav" hidden><button type="button" id="back"></button><div><div id="progress-text" aria-live="polite"></div><div class="progress"><i></i></div></div><button type="button" id="forward"></button></footer>
+<script id="demo-data" type="application/json">{"year":2026,"zone":"UTC","demo":true,"total":300,"types":[["Reels",161],["Threads",103],["Post",36]],"months":{"1":18,"2":17,"3":18,"4":28,"5":24,"6":55,"7":22,"8":27,"9":10,"10":19,"11":26,"12":36},"busiest":["2026-06-23",5],"late":{"time":"04:41","day":"2026-06-23"},"night":35,"end":"2026-12-27","topics":{"all":[["food",103],["pets",50],["unknown",49],["humor",40],["travel",21],["games",19],["culture",18]],"Reels":[["food",57],["pets",27],["unknown",27],["humor",22],["games",10],["travel",10],["culture",8]],"Threads":[["food",34],["pets",16],["unknown",16],["humor",15],["culture",8],["games",7],["travel",7]],"Post":[["food",12],["pets",7],["unknown",6],["travel",4],["humor",3],["culture",2],["games",2]]},"creators":[["fictional_ramen_lab",58],["fictional_orbit_cat",50],["fictional_snack_club",45],["fictional_quiet_pixels",44],["fictional_silly_studio",40],["fictional_trip_log",21],["fictional_pixel_bay",19],["fictional_music_lab",18],["fictional_campus",5]],"chats":[{"label":"Mika Nova","kind":"person","count":108},{"label":"The Moon Club","kind":"group","count":75},{"label":"Remy Finch","kind":"person","count":46},{"label":"June Comet","kind":"person","count":37},{"label":"Snack Satellite","kind":"group","count":34}],"quiz":[{"type":"Reels","url":"https://www.instagram.com/reel/FictionalDemo0176/","day":"2026-04-19","time":"12:24","recipient":"The Moon Club","kind":"group","clue":"Minecraft but the moon is cheese","owner":"fictional_pixel_bay"},{"type":"Threads","url":"https://www.threads.com/@fictional_orbit_cat/post/FictionalDemo0031","day":"2026-07-18","time":"19:23","recipient":"Mika Nova","kind":"person","clue":"A kitten attempts zero gravity","owner":"fictional_orbit_cat"},{"type":"Reels","url":"https://www.instagram.com/reel/FictionalDemo0100/","day":"2026-05-21","time":"18:21","recipient":"Mika Nova","kind":"person","clue":"A prank for people who hate pranks","owner":"fictional_silly_studio"},{"type":"Reels","url":"https://www.instagram.com/reel/FictionalDemo0212/","day":"2026-11-01","time":"20:03","recipient":"Remy Finch","kind":"person","clue":"The little things stay with you","owner":"fictional_quiet_pixels"},{"type":"Threads","url":"https://www.threads.com/@fictional_ramen_lab/post/FictionalDemo0094","day":"2026-06-21","time":"18:02","recipient":"Mika Nova","kind":"person","clue":"Recipe for midnight ramen","owner":"fictional_ramen_lab"},{"type":"Reels","url":"https://www.instagram.com/reel/FictionalDemo0244/","day":"2026-12-26","time":"15:44","recipient":"Snack Satellite","kind":"group","clue":"Recipe for midnight ramen","owner":"fictional_ramen_lab"},{"type":"Reels","url":"https://www.instagram.com/reel/FictionalDemo0115/","day":"2026-03-19","time":"12:23","recipient":"The Moon Club","kind":"group","clue":"Travel diary from a tiny seaside hotel","owner":"fictional_trip_log"},{"type":"Post","url":"https://www.instagram.com/p/FictionalDemo0296/","day":"2026-06-10","time":"17:10","recipient":"June Comet","kind":"person","clue":"Concert in a cardboard spaceship","owner":"fictional_music_lab"},{"type":"Threads","url":"https://www.threads.com/@fictional_snack_club/post/FictionalDemo0172","day":"2026-05-21","time":"19:14","recipient":"The Moon Club","kind":"group","clue":"Tiny restaurant for a long lunch","owner":"fictional_snack_club"},{"type":"Threads","url":"https://www.threads.com/@fictional_quiet_pixels/post/FictionalDemo0091","day":"2026-06-15","time":"17:09","recipient":"Mika Nova","kind":"person","clue":"The little things stay with you","owner":"fictional_quiet_pixels"},{"type":"Post","url":"https://www.instagram.com/p/FictionalDemo0287/","day":"2026-06-11","time":"14:09","recipient":"June Comet","kind":"person","clue":"Tiny restaurant for a long lunch","owner":"fictional_snack_club"},{"type":"Reels","url":"https://www.instagram.com/reel/FictionalDemo0259/","day":"2026-12-14","time":"20:39","recipient":"Snack Satellite","kind":"group","clue":"Concert in a cardboard spaceship","owner":"fictional_music_lab"},{"type":"Threads","url":"https://www.threads.com/@fictional_orbit_cat/post/FictionalDemo0112","day":"2026-01-12","time":"03:25","recipient":"The Moon Club","kind":"group","clue":"A kitten attempts zero gravity","owner":"fictional_orbit_cat"},{"type":"Threads","url":"https://www.threads.com/@fictional_quiet_pixels/post/FictionalDemo0275","day":"2026-06-03","time":"22:53","recipient":"June Comet","kind":"person","clue":"The little things stay with you","owner":"fictional_quiet_pixels"},{"type":"Reels","url":"https://www.instagram.com/reel/FictionalDemo0227/","day":"2026-07-23","time":"15:10","recipient":"Remy Finch","kind":"person","clue":"Minecraft but the moon is cheese","owner":"fictional_pixel_bay"},{"type":"Reels","url":"https://www.instagram.com/reel/FictionalDemo0110/","day":"2026-04-26","time":"11:49","recipient":"The Moon Club","kind":"group","clue":"A prank for people who hate pranks","owner":"fictional_silly_studio"},{"type":"Reels","url":"https://www.instagram.com/reel/FictionalDemo0070/","day":"2026-12-06","time":"18:07","recipient":"Mika Nova","kind":"person","clue":"Tiny restaurant for a long lunch","owner":"fictional_snack_club"},{"type":"Threads","url":"https://www.threads.com/@fictional_music_lab/post/FictionalDemo0038","day":"2026-12-03","time":"00:56","recipient":"Mika Nova","kind":"person","clue":"Concert in a cardboard spaceship","owner":"fictional_music_lab"},{"type":"Threads","url":"https://www.threads.com/@fictional_ramen_lab/post/FictionalDemo0037","day":"2026-12-04","time":"18:49","recipient":"Mika Nova","kind":"person","clue":"Recipe for midnight ramen","owner":"fictional_ramen_lab"},{"type":"Post","url":"https://www.instagram.com/p/FictionalDemo0204/","day":"2026-12-18","time":"20:41","recipient":"Remy Finch","kind":"person","clue":"The group project deadline is tomorrow","owner":"fictional_campus"},{"type":"Threads","url":"https://www.threads.com/@fictional_quiet_pixels/post/FictionalDemo0235","day":"2026-10-11","time":"18:44","recipient":"Snack Satellite","kind":"group","clue":"The little things stay with you","owner":"fictional_quiet_pixels"},{"type":"Threads","url":"https://www.threads.com/@fictional_ramen_lab/post/FictionalDemo0232","day":"2026-04-05","time":"11:35","recipient":"Snack Satellite","kind":"group","clue":"Recipe for midnight ramen","owner":"fictional_ramen_lab"},{"type":"Threads","url":"https://www.threads.com/@fictional_orbit_cat/post/FictionalDemo0093","day":"2026-08-08","time":"23:53","recipient":"Mika Nova","kind":"person","clue":"A kitten attempts zero gravity","owner":"fictional_orbit_cat"},{"type":"Reels","url":"https://www.instagram.com/reel/FictionalDemo0248/","day":"2026-02-24","time":"18:50","recipient":"Snack Satellite","kind":"group","clue":"Recipe for midnight ramen","owner":"fictional_ramen_lab"},{"type":"Reels","url":"https://www.instagram.com/reel/FictionalDemo0144/","day":"2026-02-27","time":"23:59","recipient":"The Moon Club","kind":"group","clue":"A kitten attempts zero gravity","owner":"fictional_orbit_cat"},{"type":"Threads","url":"https://www.threads.com/@fictional_orbit_cat/post/FictionalDemo0096","day":"2026-08-20","time":"13:04","recipient":"Mika Nova","kind":"person","clue":"A kitten attempts zero gravity","owner":"fictional_orbit_cat"},{"type":"Threads","url":"https://www.threads.com/@fictional_snack_club/post/FictionalDemo0261","day":"2026-11-22","time":"19:25","recipient":"Snack Satellite","kind":"group","clue":"Tiny restaurant for a long lunch","owner":"fictional_snack_club"},{"type":"Threads","url":"https://www.threads.com/@fictional_ramen_lab/post/FictionalDemo0186","day":"2026-06-26","time":"20:49","recipient":"Remy Finch","kind":"person","clue":"Recipe for midnight ramen","owner":"fictional_ramen_lab"},{"type":"Reels","url":"https://www.instagram.com/reel/FictionalDemo0106/","day":"2026-09-06","time":"15:45","recipient":"Mika Nova","kind":"person","clue":"Minecraft but the moon is cheese","owner":"fictional_pixel_bay"},{"type":"Reels","url":"https://www.instagram.com/reel/FictionalDemo0289/","day":"2026-05-12","time":"01:41","recipient":"June Comet","kind":"person","clue":"A kitten attempts zero gravity","owner":"fictional_orbit_cat"},{"type":"Threads","url":"https://www.threads.com/@fictional_ramen_lab/post/FictionalDemo0188","day":"2026-12-06","time":"19:17","recipient":"Remy Finch","kind":"person","clue":"Recipe for midnight ramen","owner":"fictional_ramen_lab"},{"type":"Reels","url":"https://www.instagram.com/reel/FictionalDemo0056/","day":"2026-12-25","time":"17:32","recipient":"Mika Nova","kind":"person","clue":"The little things stay with you","owner":"fictional_quiet_pixels"},{"type":"Threads","url":"https://www.threads.com/@fictional_trip_log/post/FictionalDemo0061","day":"2026-03-06","time":"10:18","recipient":"Mika Nova","kind":"person","clue":"Travel diary from a tiny seaside hotel","owner":"fictional_trip_log"},{"type":"Reels","url":"https://www.instagram.com/reel/FictionalDemo0260/","day":"2026-12-06","time":"15:31","recipient":"Snack Satellite","kind":"group","clue":"The little things stay with you","owner":"fictional_quiet_pixels"},{"type":"Reels","url":"https://www.instagram.com/reel/FictionalDemo0193/","day":"2026-12-12","time":"19:00","recipient":"Remy Finch","kind":"person","clue":"Concert in a cardboard spaceship","owner":"fictional_music_lab"},{"type":"Reels","url":"https://www.instagram.com/reel/FictionalDemo0107/","day":"2026-09-03","time":"13:54","recipient":"Mika Nova","kind":"person","clue":"A kitten attempts zero gravity","owner":"fictional_orbit_cat"},{"type":"Post","url":"https://www.instagram.com/p/FictionalDemo0280/","day":"2026-05-24","time":"11:53","recipient":"June Comet","kind":"person","clue":"Tiny restaurant for a long lunch","owner":"fictional_snack_club"},{"type":"Reels","url":"https://www.instagram.com/reel/FictionalDemo0098/","day":"2026-08-24","time":"20:05","recipient":"Mika Nova","kind":"person","clue":"Tiny restaurant for a long lunch","owner":"fictional_snack_club"},{"type":"Threads","url":"https://www.threads.com/@fictional_pixel_bay/post/FictionalDemo0020","day":"2026-06-19","time":"07:32","recipient":"Mika Nova","kind":"person","clue":"Minecraft but the moon is cheese","owner":"fictional_pixel_bay"},{"type":"Reels","url":"https://www.instagram.com/reel/FictionalDemo0123/","day":"2026-04-14","time":"11:02","recipient":"The Moon Club","kind":"group","clue":"Minecraft but the moon is cheese","owner":"fictional_pixel_bay"}]}</script><script id="report-data" type="application/json">null</script><script>const utf8 = new TextDecoder('utf-8', {fatal:true});
+const latinFix = value => {
+  if (typeof value !== 'string') return '';
+  if (!/[\u0080-\u00ff]/.test(value) || /[^\u0000-\u00ff]/.test(value)) return value;
+  try { return utf8.decode(Uint8Array.from(value, c => c.charCodeAt(0))); } catch { return value; }
+};
+const DM_PATH = /(?:^|\/)messages\/(?:inbox|archived_threads|message_requests|filtered_threads)\/(.+)\/message_\d+\.json$/i;
+const MiB = 1024*1024;
+
+// Read the central directory by slicing the input. Photos and videos are never inflated.
+async function readExport(zip, progress = () => {}) {
+  const tailStart = Math.max(0,zip.size-65557);
+  const tail = new DataView(await zip.slice(tailStart).arrayBuffer());
+  let end = tail.byteLength-22;
+  for (;end>=0;end--) {
+    if (tail.getUint32(end,true)===0x06054b50 && end+22+tail.getUint16(end+20,true)===tail.byteLength) break;
+  }
+  if (end<0) throw Error('badZip');
+  if (tail.getUint16(end+4,true) || tail.getUint16(end+6,true)) throw Error('splitZip');
+  let count=tail.getUint16(end+10,true), size=tail.getUint32(end+12,true), offset=tail.getUint32(end+16,true);
+  if (count===65535 || size===0xffffffff || offset===0xffffffff) {
+    const absoluteEnd=tailStart+end;
+    const locator=new DataView(await zip.slice(absoluteEnd-20,absoluteEnd).arrayBuffer());
+    if (locator.byteLength!==20 || locator.getUint32(0,true)!==0x07064b50 || locator.getUint32(16,true)!==1) throw Error('splitZip');
+    const offset64=Number(locator.getBigUint64(8,true));
+    const record=new DataView(await zip.slice(offset64,offset64+56).arrayBuffer());
+    if (record.byteLength!==56 || record.getUint32(0,true)!==0x06064b50 || record.getUint32(16,true) || record.getUint32(20,true)) throw Error('badZip');
+    count=Number(record.getBigUint64(32,true)); size=Number(record.getBigUint64(40,true)); offset=Number(record.getBigUint64(48,true));
+  }
+  if (size>64*MiB || count>1e6 || offset+size>zip.size) throw Error('tooLarge');
+  const central=new DataView(await zip.slice(offset,offset+size).arrayBuffer());
+  const matched=[];
+  let pos=0, budget=0;
+  for(let i=0;i<count;i++) {
+    if(pos+46>size || central.getUint32(pos,true)!==0x02014b50) throw Error('badZip');
+    const n=central.getUint16(pos+28,true), x=central.getUint16(pos+30,true), c=central.getUint16(pos+32,true);
+    if(pos+46+n+x+c>size) throw Error('badZip');
+    const path=new TextDecoder().decode(new Uint8Array(central.buffer,pos+46,n));
+    const pathMatch=path.match(DM_PATH);
+    if(pathMatch && !path.startsWith('__MACOSX/')) {
+      let packed=central.getUint32(pos+20,true), length=central.getUint32(pos+24,true), local=central.getUint32(pos+42,true);
+      if ([packed,length,local].includes(0xffffffff)) {
+        let extra=pos+46+n;
+        const endExtra=extra+x;
+        while(extra+4<=endExtra) {
+          const tag=central.getUint16(extra,true), fieldLength=central.getUint16(extra+2,true);
+          extra+=4;
+          if(extra+fieldLength>endExtra) throw Error('badZip');
+          if(tag===1) {
+            let field=extra;
+            const read64=()=>{if(field+8>extra+fieldLength) throw Error('badZip'); const v=Number(central.getBigUint64(field,true)); field+=8; return v;};
+            if(length===0xffffffff) length=read64();
+            if(packed===0xffffffff) packed=read64();
+            if(local===0xffffffff) local=read64();
+            break;
+          }
+          extra+=fieldLength;
+        }
+      }
+      budget+=length;
+      if (budget>256*MiB || length>32*MiB || packed>40*MiB || local+30>zip.size) throw Error('tooLarge');
+      matched.push({local,packed,length,flags:central.getUint16(pos+8,true),method:central.getUint16(pos+10,true),thread:pathMatch[1]});
+    }
+    pos+=46+n+x+c;
+  }
+  if(!matched.length) throw Error('noFiles');
+  const threads=[];
+  for(let i=0;i<matched.length;i++) {
+    const entry=matched[i];
+    const header=new DataView(await zip.slice(entry.local,entry.local+30).arrayBuffer());
+    if(header.getUint32(0,true)!==0x04034b50) throw Error('badZip');
+    if((entry.flags&1) || ![0,8].includes(entry.method)) throw Error('unsupportedZip');
+    const start=entry.local+30+header.getUint16(26,true)+header.getUint16(28,true);
+    if(start+entry.packed>zip.size) throw Error('badZip');
+    let stream=zip.slice(start,start+entry.packed).stream();
+    if(entry.method===8) {
+      if (!globalThis.DecompressionStream) throw Error('oldBrowser');
+      stream=stream.pipeThrough(new DecompressionStream('deflate-raw'));
+    }
+    const reader=stream.getReader();
+    const bytes=new Uint8Array(entry.length);
+    let written=0;
+    for(;;) {
+      const {done,value}=await reader.read();
+      if(done) break;
+      if(written+value.length>bytes.length) {await reader.cancel(); throw Error('badZip');}
+      bytes.set(value,written); written+=value.length;
+    }
+    if(written!==bytes.length) throw Error('badZip');
+    const thread=JSON.parse(utf8.decode(bytes).replace(/^\uFEFF/,''));
+    if(Array.isArray(thread?.messages)) threads.push({...thread,thread_path:thread.thread_path || entry.thread});
+    progress(i+1,matched.length);
+  }
+  if(!threads.length) throw Error('noFiles');
+  return threads;
+}
+
+function identifyLink(raw) {
+  try {
+    const url=new URL(raw);
+    if(!['https:','http:'].includes(url.protocol)) return;
+    const host=url.hostname.toLowerCase().replace(/^www\./,'');
+    const page=url.pathname.match(/^\/(reel|reels|p|tv)\/([\w-]+)\/?$/i);
+    const thread=url.pathname.match(/^\/@([\w.]+)\/post\/([\w-]+)\/?$/i);
+    if(host==='instagram.com' && page) {
+      const kind=page[1].toLowerCase();
+      const type=kind.startsWith('reel')?'Reels':'Post';
+      return {type,url:`https://www.instagram.com/${type==='Reels'?'reel':kind}/${page[2]}/`};
+    }
+    if(['threads.com','threads.net'].includes(host) && thread) return {type:'Threads',url:`https://www.threads.com/@${thread[1]}/post/${thread[2]}`};
+  } catch { return; }
+}
+
+const topicRules = {
+ food:/\b(food|restaurant|recipes?|cooking|desserts?|ramen|sushi|foodie)\b|美食|餐[廳厅]|食[譜谱]|咖啡|甜品|蛋糕|火[鍋锅]/i,
+ humor:/\b(memes?|funny|comedy|jokes?|trolling|pranks?)\b|搞笑|笑死|笑[話话]|迷因|整[蠱蛊]|好笑/i,
+ sports:/\b(football|soccer|champions league|messi|ronaldo|basketball|nba|fifa)\b|足球|英超|[籃篮]球|世界[盃杯]|球[隊队]|球迷/i,
+ games:/\b(cs2|csgo|counter.strike|valorant|esports|gaming|gameplay|minecraft|roblox|playstation|nintendo)\b|[電电][競竞]|[遊游][戲戏]|打[機机]/i,
+ pets:/\b(cats?|kittens?|dogs?|pupp(?:y|ies)|pets?|animals?)\b|[貓猫][貓猫]|小[貓猫]|狗狗|小狗|[寵宠]物|[動动]物/i,
+ culture:/\b(music|concerts?|singers?|albums?|movies?|anime|kpop|netflix)\b|音[樂乐]|演唱[會会]|歌手|[專专][輯辑]|[電电]影|[動漫动漫]{2}|明星/i,
+ tech:/\b(ai|chatgpt|software|technology|iphone|android|robots?|programming)\b|人工智[能慧]|科技|機器人|机器人|[編编]程/i,
+ news:/\b(news|government|elections?|politics|police|president)\b|新[聞闻]|政府|[選选][舉举]|[議议][員员]|警方/i,
+ travel:/\b(travel|hotels?|airports?|flights?|tourism|vacations?)\b|旅行|旅[遊游]|酒店|[機机][場场]|航班|景[點点]/i,
+ relationships:/\b(relationships?|dating|boyfriend|girlfriend|marriage|weddings?|breakup)\b|[戀恋][愛爱]|男女朋友|男朋友|女朋友|情[侶侣]|[結结]婚|分手/i,
+ work:/\b(students?|schools?|university|exams?|homework|career|workplace|salary)\b|[學学][生校]|大[學学]|考[試试]|功[課课]|上班|[職职][場场]|薪水/i,
+};
+
+function senders(threads) {
+ const stats=new Map();
+ for(const thread of threads) {
+  const seen=new Set();
+  for(const message of thread.messages) {
+   const name=latinFix(message?.sender_name);
+   if(!name || !identifyLink(message?.share?.link) || !Number.isFinite(message.timestamp_ms)) continue;
+   const row=stats.get(name) || {name,count:0,conversations:new Set()};
+   row.count++;
+   if(!seen.has(name)) row.conversations.add(thread.thread_path);
+   seen.add(name); stats.set(name,row);
+  }
+ }
+ return [...stats.values()].sort((a,b)=>b.conversations.size-a.conversations.size || b.count-a.count || a.name.localeCompare(b.name));
+}
+
+function collect(threads,sender,zone) {
+ const dates=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+ const output=[];
+ for(const thread of threads) {
+  const people=[...new Set((Array.isArray(thread.participants)?thread.participants:[]).map(p=>latinFix(p?.name)))].filter(name=>name&&name!==sender);
+  const title=latinFix(thread.title);
+  const kind=people.length>=2?'group':people.length===1?'person':null;
+  const chat=kind?{id:thread.thread_path,label:kind==='person'?people[0]:title||people.join(', '),kind}:null;
+  for(const m of thread.messages) {
+   if(latinFix(m?.sender_name)!==sender || !Number.isFinite(m.timestamp_ms) || Math.abs(m.timestamp_ms)>8.64e15) continue;
+   const link=identifyLink(m.share?.link);
+   if(!link) continue;
+   const bits=Object.fromEntries(dates.formatToParts(m.timestamp_ms).map(({type,value})=>[type,value]));
+   const caption=latinFix(m.share?.share_text).slice(0,6000);
+   const topics=Object.entries(topicRules).filter(([,rule])=>rule.test(caption)).map(([topic])=>topic);
+   output.push({...link,chat,year:Number(bits.year),month:Number(bits.month),day:`${bits.year}-${bits.month}-${bits.day}`,hour:Number(bits.hour),time:`${bits.hour}:${bits.minute}`,topic:topics.length===1?topics[0]:topics.length?'mixed':'unknown',owner:latinFix(m.share?.original_content_owner),clue:caption.replace(/\s+/g,' ').slice(0,125)});
+  }
+ }
+ return output;
+}
+
+function summarize(entries,year,zone,demo=false) {
+ const rows=entries.filter(entry=>entry.year===year);
+ if(!rows.length) throw Error('noShares');
+ const freq=(get)=>{
+  const counts=new Map();
+  for(const row of rows) {
+   const id=get(row); if(id) counts.set(id,(counts.get(id)||0)+1);
+  }
+  return [...counts].sort((a,b)=>b[1]-a[1] || String(a[0]).localeCompare(String(b[0])));
+ };
+ const chats=new Map();
+ for(const row of rows) if(row.chat) {
+  if(!chats.has(row.chat.id)) chats.set(row.chat.id,{label:row.chat.label,kind:row.chat.kind,count:0});
+  chats.get(row.chat.id).count++;
+ }
+ const latest=rows.filter(row=>row.hour<6).sort((a,b)=>b.time.localeCompare(a.time)||b.day.localeCompare(a.day))[0];
+ const unique=new Map();
+ for(const row of rows) {
+  if(!row.chat) continue;
+  if(!unique.has(row.url)) unique.set(row.url,[]);
+  unique.get(row.url).push(row);
+ }
+ const quizPool=[...unique.values()];
+ let seed=12791;
+ const random=demo?()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}:Math.random;
+ for(let i=quizPool.length-1;i>0;i--) { const j=Math.floor(random()*(i+1)); [quizPool[i],quizPool[j]]=[quizPool[j],quizPool[i]]; }
+ const quiz=quizPool.slice(0,40).map(copies=>{
+  const {type,url,day,time,chat,clue,owner}=copies[Math.floor(random()*copies.length)];
+  return {type,url,day,time,recipient:chat.label,kind:chat.kind,clue,owner};
+ });
+ const topicByType={all:freq(row=>row.topic)};
+ for(const type of ['Reels','Threads','Post']) topicByType[type]=freq(row=>row.type===type && row.topic);
+ return {year,zone,demo,total:rows.length,types:freq(row=>row.type),months:Object.fromEntries(freq(row=>row.month)),busiest:freq(row=>row.day)[0],late:latest?{time:latest.time,day:latest.day}:null,night:rows.filter(row=>row.hour<6).length,end:rows.map(row=>row.day).sort().at(-1),topics:topicByType,creators:freq(row=>row.owner).slice(0,10),chats:[...chats.values()].sort((a,b)=>b.count-a.count).slice(0,30),quiz};
+}
+
+const strings={
+ zh:{ html:'zh-Hant', menu:'English', title:'這一年，<br>你在<span>分享</span>。', lead:'從你的 Instagram 私訊找回那些「這個一定要傳給你」的瞬間。', start:'選擇我的 ZIP', demo:'看虛構示範', sample:'下載示範 ZIP', privacy:'ZIP 只在瀏覽器中讀取。沒有伺服器上傳、帳號或追蹤程式。', format:'請從 Instagram 匯出「訊息」，格式選 JSON，並選取完整 ZIP。', choose:'確認是誰在分享', who:'請選擇你在匯出資料中的顯示名稱。第一個選項是根據出現的會話數推測。', year:'年份', tz:'時區', generate:'生成我的年報', cancel:'換一個 ZIP', reading:'正在讀取訊息', next:'下一頁', prev:'上一頁', done:'重新開始', demoBadge:'虛構示範', home:'返回首頁', chapters:['開場','分享類型','每月節奏','夜貓紀錄','分享話題','創作者','分享對象','猜猜發給誰','分享卡'], opening:'分享年報', openText:'這一年，你分享了多少好東西？', total:'總共分享', times:'次', type:'最多分享的類型', to:'最常分享給誰', topic:'最常分享的話題', mix:'你的分享配方', mixNote:'每發出一則分享就計一次。重複分享也計入。', rhythm:'分享的節奏', rhythmNote:'依時區計算。首尾月份可能只涵蓋部分日期。', moments:'誰還沒睡？', night:'午夜到早上六點前的分享', latest:'最晚的一次凌晨分享', busiest:'分享最多的一天', topicNote:'用原帖文字的關鍵詞估算。沒有足夠線索時列為未分類，命中多類時列為多主題。', creator:'你最常分享的創作者', creatorNote:'按原帖作者名稱統計。', people:'你最常發給誰？', peopleNote:'按對話統計。群聊中發出一則分享就計一次。', person:'個人', group:'群組', empty:'這份紀錄沒有足夠資料。', guess:'還記得發給誰嗎？', guessNote:'先看看這些線索，再揭曉當時的對話。', reveal:'揭曉答案', dq:'上一題', nq:'下一題', redraw:'重新抽題', original:'查看原帖', fictional:'虛構原帖', card:'我的年度分享卡', cardNote:'直式圖片適合分享至限時動態。', share:'分享圖片', png:'下載 PNG', htmlDownload:'儲存離線年報 HTML', hide:'在分享卡隱藏對象名稱', hidden:'已隱藏', copied:'已開始下載。', shareFallback:'這個瀏覽器無法直接分享，已開始下載 PNG。', all:'全部', countTopic:'次，按原帖文字估算', until:'資料截至', noShares:'找不到含 Reels、Instagram 貼文或 Threads 連結的分享。', noFiles:'找不到訊息 JSON。請確認你匯出的是「訊息」，格式選 JSON。', badZip:'無法讀取這個 ZIP，請重新下載匯出檔。', splitZip:'請選擇一個完整 ZIP，分卷壓縮檔不適用。', unsupportedZip:'不支援加密或特殊壓縮格式的 ZIP。', tooLarge:'訊息 JSON 超過處理上限（合計 256 MB，單檔 32 MB）。可縮短匯出日期範圍。', oldBrowser:'這個瀏覽器無法解壓 ZIP。請使用近期版本的瀏覽器，或使用 GitHub 的離線方式。', invalidZone:'請輸入有效的 IANA 時區，例如 Asia/Hong_Kong。', error:'無法讀取檔案。請確認 ZIP 完整，並使用近期版本的瀏覽器。', topics:{food:'美食與飲食',humor:'搞笑與迷因',sports:'足球與體育',games:'遊戲與電競',pets:'動物與寵物',culture:'音樂與娛樂',tech:'科技與 AI',news:'新聞與社會',travel:'旅行與地點',relationships:'感情與人際',work:'學習與工作',mixed:'多主題',unknown:'未分類'}},
+ en:{ html:'en',menu:'繁體中文', title:'A year worth<br><span>sharing.</span>', lead:'Revisit all the little “you have to see this” moments from your Instagram DMs.', start:'Choose my ZIP', demo:'Play the sample demo', sample:'Download sample ZIP', privacy:'Your ZIP is read in this browser. No upload, account, or analytics.', format:'Export your Instagram messages in JSON format, then choose the complete ZIP.', choose:'Who was sharing?', who:'Pick your display name in the export. The first option appears in the most conversations.', year:'Year', tz:'Time zone', generate:'Make my report', cancel:'Choose another ZIP', reading:'Reading messages',next:'Next',prev:'Back',done:'Start over',demoBadge:'FICTIONAL DEMO',home:'Home',chapters:['Cover','Formats','By month','Night owls','Topics','Creators','Recipients','Memory game','Share card'],opening:'Your year in shares',openText:'How much did you share this year?',total:'Total shares',times:'shares',type:'Most shared format',to:'Top recipient',topic:'Most shared topic',mix:'Your sharing mix',mixNote:'Each sent share counts once, including repeats.',rhythm:'The rhythm of sharing',rhythmNote:'Grouped by local month in the selected time zone. The first and last months may be partial.',moments:'Who was still up?',night:'Shares between midnight and 6 a.m.',latest:'Latest overnight share',busiest:'Busiest day',topicNote:'Estimated from caption keywords. Sparse captions are unclassified and multiple matches are mixed.',creator:'Creators you shared most',creatorNote:'Ranked by the source creator’s display name.',people:'Who got the most shares?',peopleNote:'Ranked by conversation. A share to a group counts once.',person:'People',group:'Groups',empty:'There wasn’t enough data in this export.',guess:'Remember who got this?',guessNote:'Look at the clues, then reveal the conversation.',reveal:'Reveal the answer',dq:'Previous clue',nq:'Next clue',redraw:'Shuffle',original:'Open original post',fictional:'Fictional post',card:'My year in shares',cardNote:'A portrait image for your Story.',share:'Share image',png:'Download PNG',htmlDownload:'Save offline report HTML',hide:'Hide recipient name on the share card',hidden:'Hidden',copied:'Download started.',shareFallback:'Image sharing is unavailable in this browser. The PNG download has started.',all:'All',countTopic:'shares · estimated from captions',until:'Records through',noShares:'No outgoing Reels, Instagram posts, or Threads links were found.',noFiles:'No message JSON files were found. Export Messages in JSON format.',badZip:'This ZIP could not be read. Try downloading the export again.',splitZip:'Select a complete ZIP archive. Split archives are not supported.',unsupportedZip:'Encrypted ZIPs and uncommon compression formats are not supported.',tooLarge:'Message JSON exceeds the limit (256 MB in total or 32 MB per file). Try a shorter date range.',oldBrowser:'This browser cannot decompress the ZIP. Try a recent browser or the offline GitHub option.',invalidZone:'Enter an IANA time zone, such as Asia/Hong_Kong.',error:'Could not open this file. Check the ZIP and use a recent browser.',topics:{food:'Food & drink',humor:'Humor & memes',sports:'Sports',games:'Games & esports',pets:'Animals & pets',culture:'Music & entertainment',tech:'Tech & AI',news:'News & society',travel:'Travel & places',relationships:'Relationships',work:'School & work',mixed:'Mixed',unknown:'Unclassified'}}
+};
+
+(() => {
+  const byId=id=>document.getElementById(id);
+  const app=byId('app'), nav=byId('deck-nav');
+  const params=new URLSearchParams(location.search);
+  const saved=JSON.parse(byId('report-data').textContent);
+  const demo=JSON.parse(byId('demo-data').textContent);
+  let lang=params.get('lang')==='en'||(!params.has('lang')&&saved?.lang==='en')?'en':'zh';
+  let model=saved?.model || (params.get('demo')==='1'?demo:null);
+  let threads, candidates, page=0, reverse=false, filter='all', quiz=[], question=0, hiddenName=false, busy=false;
+  let selectedSender='', selectedYear='', zone=Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC', status='';
+  const text=()=>strings[lang];
+  const number=n=>n.toLocaleString(text().html);
+  const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const formatType=type=>type==='Post'?(lang==='zh'?'Instagram 貼文':'Instagram Post'):type;
+  const typeOrder=['Reels','Threads','Post'];
+  const countLabel=n=>`${number(n)} ${text().times}`;
+  const header=(title,body='')=>`<h2 tabindex="-1">${title}</h2>${body?`<p class="sub">${body}</p>`:''}`;
+  const setPage=(layout,content)=>{app.innerHTML=`<section class="page ${layout}${reverse?' reverse':''}">${content}</section>`;app.scrollTop=0;};
+  const planet=content=>`<div class="planet"><div class="planet-ball">${content}</div></div>`;
+  const errorLabel=error=>text()[error?.message] || text().error;
+  const button=(id,label,primary=false)=>`<button type="button" id="${id}"${primary?' class="primary"':''}>${label}</button>`;
+  const fire=(id,fn)=>byId(id)?.addEventListener('click',fn);
+  const option=(value,label,selected)=>`<option value="${escape(value)}"${selected?' selected':''}>${escape(label)}</option>`;
+
+  function setLanguage() {
+    const t=text();
+    document.documentElement.lang=t.html;
+    byId('switch-language').textContent=t.menu;
+    byId('prompt-link').href=location.protocol==='file:'?`https://wlkrny.github.io/share-wrapped/prompt/?lang=${lang}`:`./prompt/?lang=${lang}`;
+    if(location.protocol!=='file:') {
+      const current=new URL(location.href);
+      current.searchParams.set('lang',lang);
+      history.replaceState(null,'',current);
+    }
+  }
+  function home() {
+    const t=text();
+    setPage('hero',`<div><div class="eyebrow">INSTAGRAM · DM WRAPPED</div><h1>${t.title}</h1><p class="sub">${t.lead}</p>
+      <div class="actions"><label class="button primary" for="archive">${t.start}</label><input id="archive" type="file" accept=".zip,application/zip" class="file-input" aria-label="${t.start}" ${busy?'disabled':''}>${button('demo',t.demo)}<a href="${location.protocol==='file:'?'https://wlkrny.github.io/share-wrapped/demo.zip':'./demo.zip'}" download>${t.sample}</a></div>
+      <p class="caption privacy">${t.privacy}</p><p class="caption">${t.format}</p><p id="load-progress" class="caption ${busy?'':'error'}" role="status">${escape(status)}</p></div>${planet('<strong class="spark" aria-hidden="true">✳</strong>')}`);
+    byId('archive').addEventListener('change',event=>{const file=event.target.files[0]; if(file) load(file);});
+    fire('demo',()=>open(demo));
+  }
+  async function load(file) {
+    busy=true; status=text().reading; render();
+    let archive;
+    try {
+      archive=await readExport(file,(read,total)=>{status=`${text().reading} ${read}/${total}`; if(byId('load-progress')) byId('load-progress').textContent=status;});
+      if(model) return;
+      candidates=senders(archive);
+      if(!candidates.length) throw Error('noShares');
+      threads=archive;
+      selectedSender=candidates[0].name;
+      selectedYear=''; status='';
+    } catch(error) { if(!model) status=errorLabel(error); }
+    finally {busy=false; render();}
+  }
+  function setup() {
+    const t=text();
+    let years=[];
+    try { years=[...new Set(collect(threads,selectedSender,zone.trim()).map(row=>row.year))].sort((a,b)=>b-a); }
+    catch { status=t.invalidZone; }
+    if(!years.includes(Number(selectedYear))) selectedYear=years[0];
+    setPage('',`${header(t.choose,t.who)}<div class="setup"><label><select id="sender" aria-label="${t.choose}">${candidates.map(entry=>option(entry.name,`${entry.name} · ${countLabel(entry.count)}`,entry.name===selectedSender)).join('')}</select></label>
+      <label>${t.tz} <input id="zone" value="${escape(zone)}" autocapitalize="off" spellcheck="false"></label><label>${t.year} <select id="year">${years.map(y=>option(y,y,y===selectedYear)).join('')}</select></label>
+      <div class="actions">${button('generate',t.generate,true)}${button('cancel',t.cancel)}</div><p class="error" role="status">${escape(status)}</p></div>`);
+    byId('sender').addEventListener('change',event=>{selectedSender=event.target.value;selectedYear='';status='';render();byId('sender').focus();});
+    byId('zone').addEventListener('change',event=>{
+      zone=event.target.value;status='';
+      try {
+        const available=[...new Set(collect(threads,selectedSender,zone.trim()).map(row=>row.year))].sort((a,b)=>b-a);
+        if(!available.includes(Number(selectedYear))) selectedYear=available[0];
+        byId('year').innerHTML=available.map(y=>option(y,y,y===selectedYear)).join('');
+        app.querySelector('.error').textContent='';
+      } catch { app.querySelector('.error').textContent=t.invalidZone; }
+    });
+    byId('year').addEventListener('change',event=>{selectedYear=Number(event.target.value);});
+    fire('cancel',reset);
+    fire('generate',()=>{
+      const pickedZone=byId('zone').value.trim();
+      try { open(summarize(collect(threads,selectedSender,pickedZone),Number(selectedYear),pickedZone)); }
+      catch(error){status=error instanceof RangeError?t.invalidZone:errorLabel(error);setup();}
+    });
+  }
+  function open(report) {
+    model=report; threads=null; candidates=null; page=0; filter='all'; reverse=false; hiddenName=false; shuffle(); render(); focusHeading();
+  }
+  function reset() {
+    model=null; threads=null; candidates=null; status=''; page=0; reverse=false;
+    if(location.protocol!=='file:') {const url=new URL(location.href); url.searchParams.delete('demo'); history.replaceState(null,'',url);}
+    render();focusHeading();
+  }
+  function shuffle() {
+    quiz=[...model.quiz];
+    for(let i=quiz.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [quiz[i],quiz[j]]=[quiz[j],quiz[i]]; }
+    quiz=quiz.slice(0,10);question=0;
+  }
+  function focusHeading(){app.querySelector('h1,h2')?.focus({preventScroll:true});}
+  function go(index){ if(index<0||index>8||index===page) return; reverse=index<page;page=index;render();focusHeading(); }
+  function render() {
+    setLanguage();
+    nav.hidden=!model;
+    if(!model){ if(threads) setup(); else home(); return; }
+    const t=text();
+    const views=[cover,mix,rhythm,night,topics,creators,people,memory,card];
+    views[page]();
+    byId('back').disabled=page===0;
+    byId('back').textContent=t.prev;
+    byId('forward').textContent=page===8?t.done:t.next;
+    byId('progress-text').textContent=`${page+1} / ${views.length} · ${t.chapters[page]}`;
+    nav.querySelector('.progress i').style.width=`${(page+1)/views.length*100}%`;
+    if(model.demo) app.querySelector('section')?.setAttribute('data-demo','');
+  }
+  function cover(){
+    const t=text();
+    setPage('hero',`<div><div class="eyebrow">INSTAGRAM · ${model.year}${model.demo?' · '+t.demoBadge:''}</div><h1 tabindex="-1">${model.year}<br><span>${t.opening}</span></h1><p class="sub">${t.openText}</p>${button('start-report',t.next,true)}<p class="caption">${t.until} ${escape(model.end)} · ${escape(model.zone)}</p></div>${planet(`<strong id="animated-total">${number(model.total)}</strong><small>${t.total}</small>`)}`);
+    fire('start-report',()=>go(1));
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    const el=byId('animated-total'), total=model.total, start=performance.now();
+    function tick(now){if(!el.isConnected)return;const p=Math.min(1,(now-start)/980);el.textContent=number(Math.round(total*(1-(1-p)**3)));if(p<1)requestAnimationFrame(tick);}
+    requestAnimationFrame(tick);
+  }
+  function mix(){
+    const t=text(), counts=Object.fromEntries(model.types);
+    setPage('',`${header(t.mix,t.mixNote)}<div class="cards">${typeOrder.map((type,i)=>{const n=counts[type]||0; return `<div class="metric" style="--i:${i}"><label>${formatType(type)}</label><div><strong>${number(n)}</strong><br><small>${Math.round(n/model.total*100)}%</small></div></div>`;}).join('')}</div>`);
+  }
+  function rhythm(){
+    const t=text(), vals=Array.from({length:12},(_,i)=>model.months[i+1]||0), max=Math.max(...vals,1);
+    setPage('',`${header(t.rhythm,t.rhythmNote)}<div class="months">${vals.map((n,i)=>`<div class="month${n===max?' peak':''}"><span>${number(n)}</span><b style="--i:${i};height:${Math.max(1,n/max*81)}%"></b><span>${i+1}${lang==='zh'?'月':''}</span></div>`).join('')}</div><p class="caption">${escape(model.zone)}</p>`);
+  }
+  function night(){
+    const t=text();
+    const items=[[number(model.night),t.night,'00:00–05:59'],[model.late?.time??'—',t.latest,model.late?.day??''],[model.busiest?.[0]?.slice(5)??'—',t.busiest,model.busiest?countLabel(model.busiest[1]):'']];
+    setPage('',`${header(t.moments)}<div class="night-grid">${items.map(([v,label,note],i)=>`<div class="night-stat" style="--i:${i}"><span>${label}</span><strong>${escape(v)}</strong><small>${escape(note)}</small></div>`).join('')}</div>`);
+  }
+  function topics(){
+    const t=text(), rows=model.topics[filter]||[], max=Math.max(...rows.map(row=>row[1]),1);
+    setPage('',`${header(t.chapters[4],t.topicNote)}<div class="actions filters">${['all',...typeOrder].map(type=>`<button type="button" data-filter="${type}" aria-pressed="${type===filter}" class="${type===filter?'primary':''}">${type==='all'?t.all:formatType(type)}</button>`).join('')}</div><div class="topics">${rows.map(([topic,n])=>`<div class="topic-row"><span>${t.topics[topic]||escape(topic)}</span><div class="track ${['unknown','mixed'].includes(topic)?'gray':''}"><b style="width:${n/max*100}%"></b></div><span>${number(n)}</span></div>`).join('')||`<span class="empty">${t.empty}</span>`}</div>`);
+    app.querySelectorAll('[data-filter]').forEach(el=>el.addEventListener('click',()=>{filter=el.dataset.filter;topics();app.querySelector(`[data-filter="${filter}"]`).focus();}));
+  }
+  function rank(rows,title='') {
+    return `<div class="ranking">${title?`<h3>${title}</h3>`:''}${rows.length?`<ol>${rows.map(([name,n])=>`<li><span>${escape(name)}</span><strong>${number(n)}</strong></li>`).join('')}</ol>`:`<p class="empty">${text().empty}</p>`}</div>`;
+  }
+  function creators(){const t=text();setPage('',`${header(t.creator,t.creatorNote)}<div class="rank-grid">${rank(model.creators.slice(0,5))}${model.creators.length>5?rank(model.creators.slice(5)):''}</div>`);}
+  function people(){const t=text();const rows=kind=>model.chats.filter(chat=>chat.kind===kind).slice(0,5).map(chat=>[chat.label,chat.count]);setPage('',`${header(t.people,t.peopleNote)}<div class="rank-grid">${rank(rows('person'),t.person)}${rank(rows('group'),t.group)}</div>`);}
+  function memory(){
+    const t=text(), row=quiz[question];
+    const link=row&&identifyLink(row.url);
+    setPage('',`${header(t.guess,t.guessNote)}${row?`<article class="memory"><small>${escape(row.day)} · ${escape(row.time)}</small><h3>${escape(formatType(row.type))}${row.owner?' · @'+escape(row.owner):''}</h3>${row.clue?`<p>${escape(row.clue)}</p>`:''}${model.demo?`<small>${t.fictional}</small>`:link?`<a href="${escape(link.url)}" target="_blank" rel="noreferrer noopener">${t.original}</a>`:''}<details><summary>${t.reveal}</summary><p>${escape(row.recipient)}</p></details></article><div class="actions quiz-nav">${button('prev-question',t.dq)}<span aria-live="polite">${question+1} / ${quiz.length}</span>${button('next-question',t.nq)}${button('shuffle',t.redraw)}</div>`:`<p class="empty">${t.empty}</p>`}`);
+    if(!row)return;
+    byId('prev-question').disabled=question===0; byId('next-question').disabled=question===quiz.length-1;
+    function change(delta){question+=delta;memory();const btn=byId(delta>0?'next-question':'prev-question');(btn.disabled?byId('shuffle'):btn).focus();}
+    fire('prev-question',()=>change(-1));fire('next-question',()=>change(1));fire('shuffle',()=>{shuffle();memory();byId('shuffle').focus();});
+  }
+  function download(blob,name) {
+    const url=URL.createObjectURL(blob), link=document.createElement('a');
+    link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),12000);
+  }
+  function saveOffline() {
+    const clone=document.documentElement.cloneNode(true);
+    clone.querySelector('#app').textContent='';clone.querySelector('#deck-nav').hidden=true;
+    clone.querySelector('#report-data').textContent=JSON.stringify({model,lang}).replaceAll('<','\\u003c');
+    download(new Blob(['<!doctype html>\n',clone.outerHTML],{type:'text/html;charset=utf-8'}),`${model.year}-share-wrapped.html`);
+  }
+  function card(){
+    const t=text();
+    setPage('card-page',`<div><div class="eyebrow">${model.year} · ${model.demo?t.demoBadge:'SHARE WRAPPED'}</div>${header(t.card,t.cardNote)}<div class="actions">${button('share-img',t.share,true)}${button('save-img',t.png)}${button('save-html',t.htmlDownload)}</div><label><input type="checkbox" id="hide-recipient" ${hiddenName?'checked':''}> ${t.hide}</label><p class="caption" id="feedback" role="status"></p></div><canvas width="1080" height="1920" id="canvas" role="img"></canvas>`);
+    const canvas=byId('canvas'), share=byId('share-img'), save=byId('save-img');
+    let blob=null, generation=0;
+    function paint(){
+      const build=++generation;
+      const [type,n]=model.types[0], recipient=model.chats[0];
+      const top=model.topics.all.find(([id])=>!['mixed','unknown'].includes(id));
+      const rows=[[t.total,number(model.total),'Reels · Threads · Instagram'],[t.type,formatType(type),`${countLabel(n)} · ${Math.round(n/model.total*100)}%`],[t.to,recipient?(hiddenName?t.hidden:recipient.label):'—',recipient?countLabel(recipient.count):''],[t.topic,top?t.topics[top[0]]:'—',top?`${number(top[1])} ${t.countTopic}`:'']];
+      canvas.setAttribute('aria-label',`${t.card}. ${rows.map(([k,v])=>`${k}: ${v}`).join('. ')}`);
+      drawCard(canvas.getContext('2d'),rows,t);
+      share.disabled=save.disabled=true;
+      canvas.toBlob(result=>{if(build!==generation)return;blob=result;share.disabled=save.disabled=!result;},'image/png');
+    }
+    function drawCard(ctx,rows,t){
+      const paintText=(value,x,y,size,color='#f4f4ec',weight=720,max=930)=>{
+        ctx.font=`${weight} ${size}px system-ui, sans-serif`;
+        if(ctx.measureText(value).width>max)ctx.font=`${weight} ${Math.floor(size*max/ctx.measureText(value).width)}px system-ui, sans-serif`;
+        ctx.fillStyle=color;ctx.fillText(value,x,y,max);
+      };
+      const gradient=ctx.createLinearGradient(0,0,1080,1920);gradient.addColorStop(0,'#202613');gradient.addColorStop(1,'#171523');ctx.fillStyle=gradient;ctx.fillRect(0,0,1080,1920);
+      ctx.strokeStyle='#ffffff60';ctx.lineWidth=2;ctx.strokeRect(43,43,994,1834);
+      paintText(`${model.year} · SHARE WRAPPED${model.demo?' · '+t.demoBadge:''}`,77,130,31,'#ddff47');
+      paintText(t.card,71,280,94,'#f5f2eb',800,840);
+      const x=908,y=210;ctx.save();ctx.translate(x,y);ctx.rotate(-.48);ctx.lineWidth=3;ctx.strokeStyle='#ddff4790';ctx.beginPath();ctx.ellipse(0,0,91,25,0,0,2*Math.PI);ctx.stroke();ctx.beginPath();ctx.arc(0,0,40,0,2*Math.PI);ctx.fillStyle='#ddff47';ctx.fill();ctx.restore();
+      rows.forEach(([key,value,note],i)=>{
+        const y=364+i*342;ctx.beginPath();ctx.moveTo(76,y);ctx.lineTo(1004,y);ctx.strokeStyle='#ffffff52';ctx.stroke();
+        paintText(key,77,y+63,39);paintText(value,72,y+199,i===0?128:95,['#ddff47','#f0ace5','#bcbcfb','#ddff47'][i],830);paintText(note,77,y+258,31,'#d6d6c8',600);
+      });
+      paintText(`${t.until} ${model.end} · ${model.zone}`,77,1817,30,'#d6d6c8');
+    }
+    const feedback=byId('feedback');
+    const png=()=>`${model.year}-share-wrapped${model.demo?'-demo':''}.png`;
+    fire('save-html',()=>{saveOffline();feedback.textContent=t.copied;});
+    fire('save-img',()=>{if(blob){download(blob,png());feedback.textContent=t.copied;}});
+    fire('share-img',async()=>{
+      if(!blob)return;
+      try { const files=[new File([blob],png(),{type:'image/png'})]; if(navigator.share&&navigator.canShare?.({files})){await navigator.share({files,title:t.card});return;} }
+      catch(error){if(error.name==='AbortError')return;}
+      download(blob,png());feedback.textContent=t.shareFallback;
+    });
+    byId('hide-recipient').addEventListener('change',event=>{hiddenName=event.target.checked;paint();});paint();
+  }
+  fire('switch-language',()=>{lang=lang==='zh'?'en':'zh';render();});
+  fire('back',()=>go(page-1));fire('forward',()=>page===8?reset():go(page+1));
+  document.querySelector('.brand').addEventListener('click',event=>{event.preventDefault();reset();});
+  document.addEventListener('keydown',event=>{
+    if(!model||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.target.closest?.('input,textarea,select'))return;
+    if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();go(page+(event.key==='ArrowRight'?1:-1));}
+  });
+  if(model)shuffle();
+  render();
+})();
+</script></body></html>
