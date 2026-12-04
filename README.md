@@ -1,3 +1,9 @@
+在線生成/Online generator:
+https://share-wrapped.vercel.app/?lang=zh
+
+
+
+
 # Share Wrapped · Instagram 分享年報
 
 Turn an Instagram Messages JSON ZIP into a flip-through report in **繁體中文** or **English**. The report includes sharing formats, monthly trends, late-night activity, topics, favorite creators, conversation rankings, a memory quiz, and a downloadable Story card.
