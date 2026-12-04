@@ -35,7 +35,7 @@
   }
   function home() {
     const t=text();
-    setPage('hero',`<div><div class="eyebrow">INSTAGRAM · DM WRAPPED</div><h1>${t.title}</h1><p class="sub">${t.lead}</p>
+    setPage('hero landing',`<div><div class="eyebrow">INSTAGRAM · DM WRAPPED</div><h1>${t.title}</h1>
       <div class="actions"><label class="button primary" for="archive">${t.start}</label><input id="archive" type="file" accept=".zip,application/zip" class="file-input" aria-label="${t.start}" ${busy?'disabled':''}>${button('demo',t.demo)}<a href="${location.protocol==='file:'?'https://wlkrny.github.io/share-wrapped/demo.zip':'./demo.zip'}" download>${t.sample}</a></div>
       <p class="caption privacy">${t.privacy}</p><p class="caption">${t.format}</p>${renderExportGuide(lang)}<p id="load-progress" class="caption ${busy?'':'error'}" role="status">${escape(status)}</p></div>${planet('<strong class="spark" aria-hidden="true">✳</strong>')}`);
     byId('archive').addEventListener('change',event=>{const file=event.target.files[0]; if(file) load(file);});
@@ -104,8 +104,7 @@
     const t=text();
     const views=[cover,mix,rhythm,night,topics,creators,people,memory,card];
     views[page]();
-    byId('back').disabled=page===0;
-    byId('back').textContent=t.prev;
+    byId('back').textContent=page===0?t.home:t.prev;
     byId('forward').textContent=page===8?t.done:t.next;
     byId('progress-text').textContent=`${page+1} / ${views.length} · ${t.chapters[page]}`;
     nav.querySelector('.progress i').style.width=`${(page+1)/views.length*100}%`;
@@ -230,8 +229,7 @@
     paint();
   }
   fire('switch-language',()=>{lang=lang==='zh'?'en':'zh';render();});
-  fire('back',()=>go(page-1));fire('forward',()=>page===8?reset():go(page+1));
-  document.querySelector('.brand').addEventListener('click',event=>{event.preventDefault();reset();});
+  fire('back',()=>page===0?reset():go(page-1));fire('forward',()=>page===8?reset():go(page+1));
   document.addEventListener('keydown',event=>{
     if(!model||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.target.closest?.('input,textarea,select'))return;
     if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();go(page+(event.key==='ArrowRight'?1:-1));}
