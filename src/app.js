@@ -6,7 +6,7 @@
   const demo=JSON.parse(byId('demo-data').textContent);
   let lang=params.get('lang')==='en'||(!params.has('lang')&&saved?.lang==='en')?'en':'zh';
   let model=saved?.model || (params.get('demo')==='1'?demo:null);
-  let threads, candidates, page=0, reverse=false, filter='all', quiz=[], question=0, hiddenName=false, busy=false;
+  let threads, candidates, page=0, reverse=false, filter='all', quiz=[], question=0, hiddenName=saved?.hiddenName ?? Boolean(model && !model.demo), busy=false;
   let selectedSender='', selectedYear='', zone=Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC', status='';
   const text=()=>strings[lang];
   const number=n=>n.toLocaleString(text().html);
@@ -37,7 +37,7 @@
     const t=text();
     setPage('hero',`<div><div class="eyebrow">INSTAGRAM · DM WRAPPED</div><h1>${t.title}</h1><p class="sub">${t.lead}</p>
       <div class="actions"><label class="button primary" for="archive">${t.start}</label><input id="archive" type="file" accept=".zip,application/zip" class="file-input" aria-label="${t.start}" ${busy?'disabled':''}>${button('demo',t.demo)}<a href="${location.protocol==='file:'?'https://wlkrny.github.io/share-wrapped/demo.zip':'./demo.zip'}" download>${t.sample}</a></div>
-      <p class="caption privacy">${t.privacy}</p><p class="caption">${t.format}</p><p id="load-progress" class="caption ${busy?'':'error'}" role="status">${escape(status)}</p></div>${planet('<strong class="spark" aria-hidden="true">✳</strong>')}`);
+      <p class="caption privacy">${t.privacy}</p><p class="caption">${t.format}</p>${renderExportGuide(lang)}<p id="load-progress" class="caption ${busy?'':'error'}" role="status">${escape(status)}</p></div>${planet('<strong class="spark" aria-hidden="true">✳</strong>')}`);
     byId('archive').addEventListener('change',event=>{const file=event.target.files[0]; if(file) load(file);});
     fire('demo',()=>open(demo));
   }
@@ -83,7 +83,7 @@
     });
   }
   function open(report) {
-    model=report; threads=null; candidates=null; page=0; filter='all'; reverse=false; hiddenName=false; shuffle(); render(); focusHeading();
+    model=report; threads=null; candidates=null; page=0; filter='all'; reverse=false; hiddenName=!report.demo; shuffle(); render(); focusHeading();
   }
   function reset() {
     model=null; threads=null; candidates=null; status=''; page=0; reverse=false;
@@ -159,22 +159,23 @@
   function saveOffline() {
     const clone=document.documentElement.cloneNode(true);
     clone.querySelector('#app').textContent='';clone.querySelector('#deck-nav').hidden=true;
-    clone.querySelector('#report-data').textContent=JSON.stringify({model,lang}).replaceAll('<','\\u003c');
+    clone.querySelector('#report-data').textContent=JSON.stringify({model,lang,hiddenName}).replaceAll('<','\\u003c');
     download(new Blob(['<!doctype html>\n',clone.outerHTML],{type:'text/html;charset=utf-8'}),`${model.year}-share-wrapped.html`);
   }
   function card(){
     const t=text();
-    setPage('card-page',`<div><div class="eyebrow">${model.year} · ${model.demo?t.demoBadge:'SHARE WRAPPED'}</div>${header(t.card,t.cardNote)}<div class="actions">${button('share-img',t.share,true)}${button('save-img',t.png)}${button('save-html',t.htmlDownload)}</div><label><input type="checkbox" id="hide-recipient" ${hiddenName?'checked':''}> ${t.hide}</label><p class="caption" id="feedback" role="status"></p></div><canvas width="1080" height="1920" id="canvas" role="img"></canvas>`);
+    setPage('card-page',`<div><div class="eyebrow">${model.year} · ${model.demo?t.demoBadge:'SHARE WRAPPED'}</div>${header(t.card,t.cardNote)}<div class="actions">${button('share-img',t.share,true)}${button('save-img',t.png)}${button('save-html',t.htmlDownload)}</div><div class="card-privacy"><button type="button" id="hide-recipient" aria-pressed="${hiddenName}">${t.hide}</button><p class="caption">${t.hideNote}</p></div><p class="caption" id="feedback" role="status"></p></div><canvas width="1080" height="1920" id="canvas" role="img"></canvas>`);
     const canvas=byId('canvas'), share=byId('share-img'), save=byId('save-img');
     let blob=null, generation=0;
     function paint(){
       const build=++generation;
+      blob=null;
+      share.disabled=save.disabled=true;
       const [type,n]=model.types[0], recipient=model.chats[0];
       const top=model.topics.all.find(([id])=>!['mixed','unknown'].includes(id));
-      const rows=[[t.total,number(model.total),'Reels · Threads · Instagram'],[t.type,formatType(type),`${countLabel(n)} · ${Math.round(n/model.total*100)}%`],[t.to,recipient?(hiddenName?t.hidden:recipient.label):'—',recipient?countLabel(recipient.count):''],[t.topic,top?t.topics[top[0]]:'—',top?`${number(top[1])} ${t.countTopic}`:'']];
+      const rows=[[t.total,number(model.total),'Reels · Threads · Instagram'],[t.type,formatType(type),`${countLabel(n)} · ${Math.round(n/model.total*100)}%`],[t.to,recipient?(hiddenName?t.hidden:recipient.label):'—',recipient?countLabel(recipient.count):'',Boolean(recipient&&hiddenName)],[t.topic,top?t.topics[top[0]]:'—',top?`${number(top[1])} ${t.countTopic}`:'']];
       canvas.setAttribute('aria-label',`${t.card}. ${rows.map(([k,v])=>`${k}: ${v}`).join('. ')}`);
       drawCard(canvas.getContext('2d'),rows,t);
-      share.disabled=save.disabled=true;
       canvas.toBlob(result=>{if(build!==generation)return;blob=result;share.disabled=save.disabled=!result;},'image/png');
     }
     function drawCard(ctx,rows,t){
@@ -188,9 +189,23 @@
       paintText(`${model.year} · SHARE WRAPPED${model.demo?' · '+t.demoBadge:''}`,77,130,31,'#ddff47');
       paintText(t.card,71,280,94,'#f5f2eb',800,840);
       const x=908,y=210;ctx.save();ctx.translate(x,y);ctx.rotate(-.48);ctx.lineWidth=3;ctx.strokeStyle='#ddff4790';ctx.beginPath();ctx.ellipse(0,0,91,25,0,0,2*Math.PI);ctx.stroke();ctx.beginPath();ctx.arc(0,0,40,0,2*Math.PI);ctx.fillStyle='#ddff47';ctx.fill();ctx.restore();
-      rows.forEach(([key,value,note],i)=>{
+      rows.forEach(([key,value,note,obscured],i)=>{
         const y=364+i*342;ctx.beginPath();ctx.moveTo(76,y);ctx.lineTo(1004,y);ctx.strokeStyle='#ffffff52';ctx.stroke();
-        paintText(key,77,y+63,39);paintText(value,72,y+199,i===0?128:95,['#ddff47','#f0ace5','#bcbcfb','#ddff47'][i],830);paintText(note,77,y+258,31,'#d6d6c8',600);
+        paintText(key,77,y+63,39);
+        if(obscured) {
+          // The blurred shape is fixed. The actual name is never drawn into these pixels.
+          ctx.save();
+          ctx.filter='blur(11px)';
+          [0,1,2,3,4].forEach((block)=>{
+            ctx.fillStyle=block%2?'#a09dd9':'#c6c4fa';
+            ctx.fillRect(82+block*61,y+109,48,68);
+          });
+          ctx.restore();
+          paintText(value,405,y+159,33,'#d6d6c8',600);
+        } else {
+          paintText(value,72,y+199,i===0?128:95,['#ddff47','#f0ace5','#bcbcfb','#ddff47'][i],830);
+        }
+        paintText(note,77,y+258,31,'#d6d6c8',600);
       });
       paintText(`${t.until} ${model.end} · ${model.zone}`,77,1817,30,'#d6d6c8');
     }
@@ -204,7 +219,15 @@
       catch(error){if(error.name==='AbortError')return;}
       download(blob,png());feedback.textContent=t.shareFallback;
     });
-    byId('hide-recipient').addEventListener('change',event=>{hiddenName=event.target.checked;paint();});paint();
+    const mask=byId('hide-recipient');
+    mask.disabled=!model.chats.length;
+    mask.addEventListener('click',()=>{
+      hiddenName=!hiddenName;
+      mask.setAttribute('aria-pressed',String(hiddenName));
+      feedback.textContent=hiddenName?t.masked:t.unmasked;
+      paint();
+    });
+    paint();
   }
   fire('switch-language',()=>{lang=lang==='zh'?'en':'zh';render();});
   fire('back',()=>go(page-1));fire('forward',()=>page===8?reset():go(page+1));

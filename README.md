@@ -10,6 +10,17 @@ Export **Messages** from Instagram in **JSON** format. Choose the original ZIP i
 
 請選擇含「訊息」的 JSON 格式 ZIP。原始 ZIP 不會上傳，網頁只讀取訊息資料，不會讀取照片或影片內容。分享卡可隱藏對象名稱。另存的私人 HTML 會包含報告數據和回憶題線索，請自行保管。
 
+### Get the Instagram ZIP / 下載 Instagram ZIP
+
+1. Open the Instagram profile menu, then **Meta Account** or **Accounts Center**. On desktop, use **More → Settings**.
+2. Open **Your information and permissions → Export your information**. Create an export for the Instagram profile and choose **Export to device**.
+3. Select **Messages** only, choose **JSON**, and set the date range for your report year.
+4. After Instagram notifies you, download the original ZIP from the [Instagram export page](https://accountscenter.instagram.com/info_and_permissions/dyi/). You can select the ZIP without extracting it.
+
+在 Instagram 個人檔案選單進入 Meta 帳號／帳號管理中心，找到「你的資訊和權限 → 匯出你的資訊」。選擇 Instagram 帳號、匯出到裝置，只選「訊息」，並選擇 JSON 和目標年份的日期範圍。收到通知後下載 ZIP，直接選取原檔。
+
+The share card hides the top recipient name by default for personal reports. Use the blur toggle to choose whether the PNG shows it.
+
 ## Generate offline / 在電腦離線生成
 
 Requires Node.js 22+. No package install or API key is needed. You can also download `docs/index.html`, open it locally in a recent browser, and generate the report with the same interface.
