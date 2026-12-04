@@ -101,19 +101,20 @@
     setLanguage();
     homeNav.hidden=Boolean(threads||model);
     nav.hidden=!model;
+    app.toggleAttribute('data-report',Boolean(model));
     if(!model){ if(threads) setup(); else home(); return; }
     const t=text();
+    nav.setAttribute('aria-label',t.pageNav);
     const views=[cover,mix,rhythm,night,topics,creators,people,memory,card];
     views[page]();
     byId('back').textContent=page===0?t.home:t.prev;
     byId('forward').textContent=page===8?t.done:t.next;
     byId('progress-text').textContent=`${page+1} / ${views.length} · ${t.chapters[page]}`;
-    nav.querySelector('.progress i').style.width=`${(page+1)/views.length*100}%`;
     if(model.demo) app.querySelector('section')?.setAttribute('data-demo','');
   }
   function cover(){
     const t=text();
-    setPage('hero',`<div><div class="eyebrow">INSTAGRAM · ${model.year}${model.demo?' · '+t.demoBadge:''}</div><h1 tabindex="-1">${model.year}<br><span>${t.opening}</span></h1><p class="sub">${t.openText}</p>${button('start-report',t.next,true)}<p class="caption">${t.until} ${escape(model.end)} · ${escape(model.zone)}</p></div>${planet(`<strong id="animated-total">${number(model.total)}</strong><small>${t.total}</small>`)}`);
+    setPage('hero',`<div><div class="eyebrow">INSTAGRAM · ${model.year}${model.demo?' · '+t.demoBadge:''}</div><h1 tabindex="-1">${model.year}<br><span>${t.opening}</span></h1><p class="sub">${t.openText}</p><button type="button" class="gesture-hint" id="start-report"><i class="hint-chevron" aria-hidden="true"></i><span class="hint-touch">${t.swipe}</span><span class="hint-pointer">${t.drag}</span></button><p class="caption">${t.until} ${escape(model.end)} · ${escape(model.zone)}</p></div>${planet(`<strong id="animated-total">${number(model.total)}</strong><small>${t.total}</small>`)}`);
     fire('start-report',()=>go(1));
     if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
     const el=byId('animated-total'), total=model.total, start=performance.now();
@@ -234,6 +235,35 @@
   }
   fire('switch-language',()=>{lang=lang==='zh'?'en':'zh';render();});
   fire('back',()=>page===0?reset():go(page-1));fire('forward',()=>page===8?reset():go(page+1));
+  let swipeStart;
+  const interactive='button,a,input,textarea,select,label,summary,[contenteditable],[role="button"]';
+  app.addEventListener('pointerdown',event=>{
+    swipeStart=undefined;
+    if(!model || !event.isPrimary || event.button!==0 || event.shiftKey || event.target.closest?.(interactive)) return;
+    swipeStart={id:event.pointerId,x:event.clientX,y:event.clientY,page};
+  });
+  app.addEventListener('pointermove',event=>{
+    if(!swipeStart || event.pointerId!==swipeStart.id || event.pointerType!=='mouse') return;
+    const dx=event.clientX-swipeStart.x, dy=event.clientY-swipeStart.y;
+    if(Math.abs(dx)>12 && Math.abs(dx)>Math.abs(dy)*1.35) {
+      event.preventDefault();
+      app.classList.add('swiping');
+    }
+  });
+  function clearSwipe() {
+    swipeStart=undefined;
+    app.classList.remove('swiping');
+  }
+  window.addEventListener('pointercancel',event=>{if(event.pointerId===swipeStart?.id) clearSwipe();});
+  window.addEventListener('pointerup',event=>{
+    if(!swipeStart || event.pointerId!==swipeStart.id) return;
+    const {x,y,page:startedOn}=swipeStart;
+    clearSwipe();
+    if(!model || startedOn!==page) return;
+    const dx=event.clientX-x, dy=event.clientY-y;
+    if(Math.abs(dx)<45 || Math.abs(dx)<Math.abs(dy)*1.35) return;
+    go(page+(dx<0?1:-1));
+  });
   document.addEventListener('keydown',event=>{
     if(!model||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.target.closest?.('input,textarea,select'))return;
     if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();go(page+(event.key==='ArrowRight'?1:-1));}
